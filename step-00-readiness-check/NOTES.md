@@ -1,4 +1,4 @@
-# Step 00 - Readiness Check
+﻿# Step 00 - Readiness Check
 
 ## Tool Versions
 
@@ -49,4 +49,4 @@ I fixed this by adding my username to the remote URL and removing the old login 
 
 ---
 
-**Status:** All 7 readiness checks completed. Ready to move to the next step.
+**Status:** All 7 readiness checks completed. Ready to move to the next step..
