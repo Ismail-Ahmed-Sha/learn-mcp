@@ -1,8 +1,10 @@
-[https://learn-mcp-step-01.msmile.workers.dev/mcp]
+
+https://learn-mcp-step-01.msmile.workers.dev/mcp
 
 ## What I built
 
-A minimal stateless remote MCP server on Cloudflare Workers at `/mcp`, with `greet` and `get_time`; no auth yet. The `greet` test checks 20 concurrent calls with unique names. Local testing has passed; deployment has not been performed.
+A minimal stateless remote MCP server on Cloudflare Workers at `/mcp`, with two tools: `greet` and `get_time`. There is no auth yet. It is deployed and tested in MCP Inspector, Claude and ChatGPT (screenshots: `claude.png`, `chatgpt.png`). A local script checks 20 concurrent `greet` calls with unique names.
+
 
 ## Choices
 
@@ -26,14 +28,22 @@ node scripts/test-greet-concurrency.mjs
 npx @modelcontextprotocol/inspector
 ```
 
-Inspector URL: `http://127.0.0.1:8787/mcp`; call `greet`, `get_time`. Fill `[live-mcp-url]` after deployment.
+Inspector URL (local): `http://127.0.0.1:8787/mcp`. Call `greet` and `get_time`, and try an invalid timezone like `Mars/City` to see the recoverable error.
 
-Deploy only when explicitly approved (not run here): `npx wrangler login`, `npm run deploy`, then test the public `/mcp` URL in Claude + ChatGPT. Screenshots `claude.png`, `chatgpt.png`; tag `step-01-done`; you commit/push. Secrets are not required; if any are added, keep them in `.dev.vars` / `wrangler secret put`, never in git or prompts.
+Deploy:
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+Then add `https://learn-mcp-step-01.msmile.workers.dev/mcp` as a custom connector in Claude and ChatGPT and call `greet`. No secrets are needed in this step. If I add any later, they go in `.dev.vars` locally and `wrangler secret put` in production, never in git or prompts.
+
 
 ## Reflection
 
 ### 1. What I Learned
-I learned that `createMcpHandler` should be exported as `{ fetch: handler }`. I also understood that the server creates a new instance for every request, so it works in a stateless way.
+I learned that `createMcpHandler` should be exported as `{ fetch: handler }`. I also understood that the server creates a new instance for every request, so it works in a stateless way. The Mars/City test showed me that the server does not crash when it gets invalid input. Instead, it returns an error message.
 
 ### 2. What Was Difficult and How I Fixed It
 When I first ran `wrangler dev`, it failed with a "Class extends value" error. I checked the export and fixed the issue by changing it to `{ fetch: handler }`. After that, it worked.
