@@ -43,7 +43,8 @@ Then add `https://learn-mcp-step-01.msmile.workers.dev/mcp` as a custom connecto
 ## Reflection
 
 ### 1. What I Learned
-I learned that `createMcpHandler` should be exported as `{ fetch: handler }`. I also understood that the server creates a new instance for every request, so it works in a stateless way. The Mars/City test showed me that the server does not crash when it gets invalid input. Instead, it returns an error message.
+I learned that `createMcpHandler` should be exported as `{ fetch: handler }`. I also understood that the server creates a new instance for every request, so it works in a stateless way.
+The Mars/City test showed me that the server does not crash when it gets invalid input. Instead, it returns an error message.
 
 ### 2. What Was Difficult and How I Fixed It
 When I first ran `wrangler dev`, it failed with a "Class extends value" error. I checked the export and fixed the issue by changing it to `{ fetch: handler }`. After that, it worked.
