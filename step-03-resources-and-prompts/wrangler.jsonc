@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-03",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-12",
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "9f55662a61394f2eac4a93c6fff46115"
+		}
+	]
+}
