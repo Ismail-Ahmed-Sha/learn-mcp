@@ -2,7 +2,7 @@ https://learn-mcp-step-02.msmile.workers.dev/mcp
 
 ## What I built
 
-Refactored the step 1 server into a notes toolset for Stockroom: `list_notes`, `get_note`, `create_note` and `delete_note`, served from a stateless MCP server at `/mcp` and stored in a Cloudflare Workers KV namespace bound as `NOTES`. Inputs are validated with Zod schemas, each tool returns `structuredContent` with an output schema plus a short text summary, read tools are marked `readOnlyHint` and `delete_note` is marked `destructiveHint`, and missing notes or bad input return recoverable `isError` results instead of throwing. Local tests and the MCP Inspector pass; the server has not been deployed yet.
+Refactored the step 1 server into a notes toolset for Stockroom: `list_notes`, `get_note`, `create_note` and `delete_note`, served from a stateless MCP server at `/mcp` and stored in a Cloudflare Workers KV namespace bound as `NOTES`. Inputs are validated with Zod schemas, each tool returns `structuredContent` with an output schema plus a short text summary, read tools are marked `readOnlyHint` and `delete_note` is marked `destructiveHint`, and missing notes or bad input return recoverable `isError` results instead of throwing. It is deployed to my Cloudflare account and works in the MCP Inspector, Claude and ChatGPT (screenshots: `claude.png`, `chatgpt.png`). A local script (`scripts/test-notes-cycle.mjs`) also checks the full create, list, get, delete cycle.
 
 ## Choices
 
@@ -68,7 +68,7 @@ The local MCP endpoint is then `http://127.0.0.1:8788/mcp`. In another terminal:
 node scripts/test-notes-cycle.mjs
 ```
 
-The script runs create, list, get, a get with the wrong ID `abcd`, delete and list again, and prints PASS or FAIL for each step. You can also test by hand with the Inspector:
+The script runs create, list, get, a get with the wrong ID `abc`, delete and list again, and prints PASS or FAIL for each step. You can also test by hand with the Inspector:
 
 ```bash
 npx @modelcontextprotocol/inspector
@@ -83,7 +83,7 @@ npx wrangler login
 npm run deploy
 ```
 
-Then add `https://learn-mcp-step-02.<your-subdomain>.workers.dev/mcp` as a custom connector in Claude and ChatGPT, and run the five realistic prompts from the step README. This step needs no secrets. Anything added later goes in `.dev.vars` locally and `wrangler secret put` in production, never in git or prompts.
+Then add `https://learn-mcp-step-02.msmile.workers.dev/mcp` as a custom connector in Claude and ChatGPT, and run five realistic prompts without naming any tool (for example "Ali from Karachi Foods wants a price list on Friday, remember that" and "show me all my notes"), checking that the right tool is picked each time. This step needs no secrets. Anything added later goes in `.dev.vars` locally and `wrangler secret put` in production, never in git or prompts.
 
 ## Reflection
 
