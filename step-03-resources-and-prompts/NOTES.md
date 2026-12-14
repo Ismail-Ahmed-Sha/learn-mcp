@@ -3,7 +3,7 @@ https://learn-mcp-step-03.msmile.workers.dev/mcp
 
 ## What I built
 
-The step 2 notes server, now exposing the same notes through all three MCP primitives. The notes tools stay (`list_notes`, `get_note`, `create_note`, `delete_note`), each note is also a resource at `note://{id}` through a resource template, and the server offers one prompt, `summarize_notes`, with an optional `tag` argument. Creating or deleting a note sends a resource list-changed notification through `handler.notify.resourcesChanged()`. The Worker is `learn-mcp-step-03`, stores notes in its own KV namespace `learn-mcp-step-03-notes` bound as `NOTES`, and has not been deployed yet.
+The step 2 notes server, now exposing the same notes through all three MCP primitives. The notes tools stay (`list_notes`, `get_note`, `create_note`, `delete_note`), each note is also a resource at `note://{id}` through a resource template, and the server offers one prompt, `summarize_notes`, with an optional `tag` argument. Creating or deleting a note sends a resource list-changed notification through `handler.notify.resourcesChanged()`. The Worker is `learn-mcp-step-03`, stores notes in its own KV namespace `learn-mcp-step-03-notes` bound as `NOTES`.
 
 ## Choices
 
@@ -85,18 +85,22 @@ npx wrangler login
 npm run deploy
 ```
 
-Then add `https://learn-mcp-step-03.<your-subdomain>.workers.dev/mcp` as a custom connector in Claude and ChatGPT, attach a `note://` resource, and run `summarize_notes`.
+Then add `https://learn-mcp-step-03.msmile.workers.dev/mcp` as a custom connector in Claude and ChatGPT, attach a `note://` resource, and run `summarize_notes`.
 
 ## Reflection
 
 ### 1. What I learned
 
-_(Write this in your own words after the step.)_
+_The three MCP primitives are controlled by different parties: the model picks tools, the app or user attaches resources, and the user picks prompts. I made each note a resource at `note://{id}` because a note is fixed data with its own address, and I kept the tools because the model still needs actions. I also learned that list-changed notifications only reach clients that have a `subscriptions/listen` stream open._
 
 ### 2. What was hard and how I got past it
 
-_(Write this in your own words after the step.)_
+_I faced a port conflict again when I tried to run wrangler dev. The old server was already running on port 8788, so the new server could not start properly. I checked the port, identified the old process, and stopped it before running the server again._
+
+_I also had a similar folder issue in the previous step. OpenCode was opened in the wrong folder, so it could not find src/index.ts. I fixed it by opening the correct folder, and running it again._
+
+_While working on this step, I also spent time understanding the difference between tools and resources. Tools perform actions, while resources provide data that can be accessed through a specific URI._
 
 ### 3. What I will learn next on my own
 
-_(Write this in your own words after the step.)_
+_How notifications can reach clients across several Workers with a shared event bus, because right now they only work inside one isolate. I also want to understand why `ResourceNotFoundError` is better than returning empty content, so I can explain it without the agent._

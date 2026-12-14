@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-12",
+	// Better Auth imports `zod/v4`; the MCP SDK imports `zod`. Both copies would
+	// ship, so the runtime sees one copy's ZodLazy and another copy's schema.
+	// Alias the subpath to the package root so the bundle has a single Zod.
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "67d6731dbaef486db66af44c0e5613d7"
+		}
+	],
+	"vars": {
+	"BETTER_AUTH_URL": "https://learn-mcp-step-04.msmile.workers.dev"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "cedb5c99-e0f2-4a43-b7c8-321d04c3b873",
+			"migrations_dir": "migrations"
+		}
+	]
+}
