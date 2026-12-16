@@ -79,23 +79,25 @@ Then add `https://learn-mcp-step-04.msmile.workers.dev/mcp` as a custom connecto
 
 ### 1. What I learned
 
-I learned that passing local tests does not always mean everything will work correctly in the browser. All my local scripts passed, but when I tested the actual browser flow, I found two bugs that the scripts could not catch because they were not testing the real browser experience.
+I learned that passing local tests does not always mean the application will work correctly in a real browser. All my local scripts passed, but when I tested the actual browser flow, I found two bugs that the scripts could not catch.
 
-I also learned that the tenant should come from the company and user token, never from the tool input. This is important for security because users should only be able to access their own company's data.
+I also learned that the tenant must come from the company and user token, never from the tool input. The user's role should also be checked from the database on every request to make sure access is correct.
 
-Another important thing I learned is that the user's role should be checked from the database on every request instead of trusting the role provided by the client.
-
-I also got more familiar with debugging tools like `wrangler tail` and the browser's F12 Developer Console to find and understand errors.
+Another thing I learned was how important it is to test the complete application flow instead of relying only on local scripts.
 
 ### 2. What was hard and how I got past it
 
-The main challenge was that all local scripts were passing, but the actual browser flow still had two bugs. This helped me understand that script testing alone is not enough. I also need to test the application in a real browser.
+The main challenge was finding and fixing two browser-related issues.
 
-I learned to check `wrangler tail` for server-side errors and use the browser's F12 console to find client-side problems. These tools helped me understand where the issues were coming from.
+First, I got a `Forbidden` error because the browser request was sending `Origin: null`. I checked the `wrangler tail` output and found the reason behind the issue.
+
+Second, the consent button was not working. After checking the issue, I found that the CSP `form-action` policy was blocking the form submission. I fixed the configuration so the consent flow could work properly.
+
+This experience taught me that some problems only appear when testing the actual browser flow, even when local scripts are passing.
 
 ### 3. What I will learn next on my own
 
-- How to improve browser testing so I can catch problems before they reach the final testing stage.
-- How tenant isolation and role-based access work in real applications.
-- How to use debugging tools like `wrangler tail` and the browser console more confidently.
-- How to find and fix bugs in my own code without depending completely on an AI agent.
+- How to automate the complete browser flow, including consent and sign-in.
+- How to test tenant isolation and make sure one company's users cannot access another company's data.
+- How to understand CSP policies and browser security rules better.
+- How to improve my testing so browser-related issues can be caught earlier.

@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-14",
+  // Better Auth imports `zod/v4`; the MCP SDK imports `zod`. Both copies would
+  // ship, so the runtime sees one copy's ZodLazy and another copy's schema.
+  // Alias the subpath to the package root so the bundle has a single Zod.
+  "alias": {
+    "zod/v4": "zod"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-05.msmile.workers.dev"
+  },
+  // The Neon connection string is a secret, never a var. Declaring it here lets
+  // `wrangler types` put it in Env, and documents for the next step which
+  // secret the Worker needs.
+  "secrets": {
+    "required": ["BETTER_AUTH_SECRET", "DATABASE_URL"]
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "05b7aad6-a7d5-47fb-b98f-c84108a49a05",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
