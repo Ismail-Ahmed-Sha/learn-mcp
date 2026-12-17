@@ -124,12 +124,17 @@ npm run dev                # local Worker on port 8788 (uses local Hyperdrive co
 - "Create an order for amina.khan@example.com today with 2 Staplers and 1 Tape." then "List that customer's orders." (tests `create_order` and the write tool in Claude/ChatGPT)
 - To confirm requests go through Hyperdrive after deploy, watch `wrangler tail learn-mcp-step-06 --format pretty` and open the Hyperdrive config in the Cloudflare dashboard (metrics show queries routed through the config); the local tests confirm the binding works locally.
 
-Practice: 
 
 ## Reflection
 
 ### 1. What I learned
 
+Row-level security is a second lock, not the first one. Even if a query missed the `org_id` filter, the database still blocked other companies' data. But because RLS hid the mistake, the normal test matrix also passed. So I learned why we need static and dynamic checks to catch missing filters. I also learned why the Worker uses a limited `stockroom_app` role and why Hyperdrive caching must be off.
+
 ### 2. What was hard and how I fixed it
 
+After deployment, ChatGPT showed that my company had no orders. The server was working fine; my new company simply had no data, and RLS correctly showed nothing. I fixed this by finding my company's ID in the D1 `organization` table and running the seed script for that ID. I also added the Neon connection strings and Hyperdrive ID manually because the coding agent had no Neon access.
+
 ### 3. What I want to learn next
+
+In Step 7, I want to learn how the system finds the tenant from the token for each request, and how the tenant router sends most companies to the shared database while sending one enterprise company to its own Neon database. I also want to understand why the model should never receive `org_id` as a tool input.
