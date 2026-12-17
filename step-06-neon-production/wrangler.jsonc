@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-16",
+	// Better Auth imports `zod/v4`; the MCP SDK imports `zod`. Both copies would
+	// ship, so the runtime sees one copy's ZodLazy and another copy's schema.
+	// Alias the subpath to the package root so the bundle has a single Zod.
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.msmile.workers.dev"
+	},
+	// BETTER_AUTH_SECRET is the only Worker secret on this step. The business
+	// database connection string is not a secret here: the Worker reads it from
+	// the HYPERDRIVE binding, and only the git-ignored scripts use DATABASE_URL.
+	"secrets": {
+		"required": [
+			"BETTER_AUTH_SECRET"
+		]
+	},
+	// Hyperdrive pools connections to the step-06 Neon branch. Create the config
+	// with query caching DISABLED (`wrangler hyperdrive create ... --caching-disabled`):
+	// Hyperdrive's cache keys on the SQL text, not on the company set in the
+	// transaction, so a cached SELECT * ... could hand one company another
+	// company's rows (book lessons 19.9 and 19.10).
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "32e98c0fa2094ff1b4bcbe7894662908"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "66428c6e-98bf-4adc-ad0b-04631a40cc7c",
+			"migrations_dir": "migrations"
+		}
+	]
+}

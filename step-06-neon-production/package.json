@@ -1,0 +1,43 @@
+{
+  "name": "learn-mcp-step-06",
+  "version": "1.0.0",
+  "description": "Step 06: production data tools on Neon with Hyperdrive, least-privilege roles and row-level security",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "wrangler types && tsc",
+    "test": "node --env-file-if-exists=.dev.vars scripts/test-all.mjs",
+    "test:db": "node --env-file-if-exists=.dev.vars scripts/test-db.mjs",
+    "test:rls": "node --env-file-if-exists=.dev.vars scripts/test-rls.mjs",
+    "test:http": "node --env-file-if-exists=.dev.vars scripts/test-http-run.mjs",
+    "dev": "node --env-file-if-exists=.dev.vars scripts/dev.mjs",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply learn-mcp-step-06-auth --local",
+    "db:remote": "wrangler d1 migrations apply learn-mcp-step-06-auth --remote",
+    "db:migrate": "node --env-file-if-exists=.dev.vars scripts/migrate.mjs",
+    "db:migrate:test": "node --env-file-if-exists=.dev.vars scripts/migrate.mjs --test",
+    "db:reset:test": "node --env-file-if-exists=.dev.vars scripts/migrate.mjs --test --reset",
+    "db:connector": "node --env-file-if-exists=.dev.vars scripts/connector-credentials.mjs",
+    "db:connector:test": "node --env-file-if-exists=.dev.vars scripts/connector-credentials.mjs --test",
+    "db:anomalies": "node --env-file-if-exists=.dev.vars scripts/show-anomalies.mjs",
+    "db:seed": "node --env-file-if-exists=.dev.vars scripts/seed-my-company.mjs",
+    "auth:generate": "auth generate --config src/auth-cli.ts --adapter drizzle --dialect sqlite --output migrations/better-auth.schema.ts --yes"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.0",
+    "better-auth": "1.7.30",
+    "jose": "6.3.1",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "auth": "1.7.30",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.1"
+  }
+}

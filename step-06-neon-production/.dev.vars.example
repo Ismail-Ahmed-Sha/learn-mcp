@@ -1,0 +1,12 @@
+# Better Auth signing secret for local work (generate a new long random value).
+BETTER_AUTH_SECRET=
+# Local Worker origin; the deployed URL lives in wrangler.jsonc vars.
+BETTER_AUTH_URL=
+# Owner connection string of the step-06 Neon branch; migrations and seed only.
+DATABASE_URL=
+# Owner connection string of the test Neon branch; tests drop and rebuild it.
+TEST_DATABASE_URL=
+# Connector role (stockroom_app) on the step-06 branch; the deployed Worker uses it through Hyperdrive.
+CONNECTOR_DATABASE_URL=
+# Connector role (stockroom_app) on the test branch; local dev and test:http use it.
+TEST_CONNECTOR_DATABASE_URL=
